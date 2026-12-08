@@ -6,7 +6,7 @@ import java.util.logging.Level;
 import javax.faces.context.FacesContext;
 
 import org.apache.commons.lang.StringEscapeUtils;
-import org.hsqldb.lib.StringUtil;
+import com.idega.util.StringUtil;
 
 import com.idega.block.social.SocialConstants;
 import com.idega.block.social.business.PostBusiness;

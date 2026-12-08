@@ -6,7 +6,7 @@ import java.util.Collection;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-import org.hsqldb.lib.StringUtil;
+import com.idega.util.StringUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import com.idega.block.social.SocialConstants;
