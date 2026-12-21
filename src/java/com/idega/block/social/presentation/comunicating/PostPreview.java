@@ -5,8 +5,7 @@ import java.util.logging.Level;
 
 import javax.faces.context.FacesContext;
 
-import org.apache.commons.lang.StringEscapeUtils;
-import com.idega.util.StringUtil;
+import org.apache.commons.lang3.StringEscapeUtils;
 
 import com.idega.block.social.SocialConstants;
 import com.idega.block.social.business.PostBusiness;
@@ -23,11 +22,14 @@ import com.idega.presentation.text.Paragraph;
 import com.idega.util.CoreConstants;
 import com.idega.util.CoreUtil;
 import com.idega.util.ListUtil;
+import com.idega.util.StringUtil;
 import com.idega.util.expression.ELUtil;
 import com.idega.util.text.Item;
 
-public class PostPreview  extends IWBaseComponent {
+public class PostPreview extends IWBaseComponent {
+
 	public static String URI_TO_POST_PARAMETER = "uri_to_post";
+
 	@Override
 	protected void initializeComponent(FacesContext context) {
 		IWContext iwc = CoreUtil.getIWContext();
@@ -54,7 +56,7 @@ public class PostPreview  extends IWBaseComponent {
 		if(!StringUtil.isEmpty(articleTitle)){
 			Heading1 title = new Heading1();
 			main.add(title);
-			articleTitle = StringEscapeUtils.escapeHtml(articleTitle);
+			articleTitle = StringEscapeUtils.escapeHtml4(articleTitle);
 			title.addToText(articleTitle);
 		}
 
@@ -65,7 +67,7 @@ public class PostPreview  extends IWBaseComponent {
 		if(!StringUtil.isEmpty(body)){
 			Paragraph bodyLayer = new Paragraph();
 			main.add(bodyLayer);
-			body = StringEscapeUtils.escapeHtml(body);
+			body = StringEscapeUtils.escapeHtml4(body);
 			bodyLayer.addText(body);
 			bodyLayer.setStyleAttribute("text-align:justify; margin:2em;");
 		}

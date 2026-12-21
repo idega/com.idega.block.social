@@ -12,7 +12,7 @@ import java.util.logging.Logger;
 import javax.faces.component.UIComponent;
 import javax.faces.context.FacesContext;
 
-import org.apache.commons.lang.StringEscapeUtils;
+import org.apache.commons.lang3.StringEscapeUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import com.google.gson.Gson;
@@ -87,7 +87,7 @@ public abstract class PostList  extends IWUIBase{
 
 	protected Map<String, String> getPresentationOptions(){
 		if(presentationOptions == null){
-			presentationOptions = new HashMap<String, String>();
+			presentationOptions = new HashMap<>();
 		}
 		return presentationOptions;
 	}
@@ -162,7 +162,7 @@ public abstract class PostList  extends IWUIBase{
 		if(ListUtil.isEmpty(posts)){
 			return Collections.emptyList();
 		}
-		List<Layer> layers = new ArrayList<Layer>(posts.size());
+		List<Layer> layers = new ArrayList<>(posts.size());
 		for(PostItemBean post : posts){
 			Layer postLayer;
 			try {
@@ -313,7 +313,7 @@ public abstract class PostList  extends IWUIBase{
 		postInfoLayer.add(teaserParagraph);
 		String teaser = getTeaser(post);
 		if(!StringUtil.isEmpty(teaser)){
-			teaser = StringEscapeUtils.escapeHtml(teaser);
+			teaser = StringEscapeUtils.escapeHtml4(teaser);
 			teaserParagraph.add(teaser);
 		}
 		List<Item> attachments = post.getAttachmentsAsItems();
@@ -451,7 +451,7 @@ public abstract class PostList  extends IWUIBase{
 	@Override
 	public List<String> getScripts(){
 		IWContext iwc = getIwc();
-		List<String> scripts = new ArrayList<String>();
+		List<String> scripts = new ArrayList<>();
 
 		scripts.add(CoreConstants.DWR_ENGINE_SCRIPT);
 		scripts.add(CoreConstants.DWR_UTIL_SCRIPT);
@@ -481,7 +481,7 @@ public abstract class PostList  extends IWUIBase{
 	@Override
 	public List<String> getStyleSheets(){
 		IWContext iwc = getIwc();
-		List<String> styles = new ArrayList<String>();
+		List<String> styles = new ArrayList<>();
 
 		Web2Business web2 = WFUtil.getBeanInstance(iwc, Web2Business.SPRING_BEAN_IDENTIFIER);
 		if (web2 != null) {
