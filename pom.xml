@@ -8,7 +8,7 @@
   
   	<name>Social network</name>
 	<artifactId>com.idega.block.social</artifactId>
-	<version>5.0.0-SNAPSHOT</version>
+	<version>27</version>
 	<packaging>jar</packaging>
 	<inceptionYear>2011</inceptionYear>
 	<description>Social network</description>
